@@ -74,6 +74,7 @@ EXAMS.algorithm = [
   },
   {
     name: "10주차",
+    sheet: ["sheets/alg-10-1.png", "sheets/alg-10-2.png"],
     note: "동적 계획법 · 메모이제이션과 테뷸레이션 · 피보나치·배낭 문제",
     qs: [
       {
