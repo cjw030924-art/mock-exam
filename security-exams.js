@@ -13,6 +13,120 @@ ${[[14,4,13,1,2,15,11,8,3,10,6,12,5,9,0,7],[0,15,7,4,14,2,13,1,10,6,12,11,9,5,3,
 const EXAMS = {
   security: [
     {
+      name: "2023년 중간",
+      note: "수시고사 기출 · 범위: 3장 42쪽~6장 (기말에도 나올 수 있음)",
+      qs: [
+        {
+          no: "1", ref: "3장 · p.44", type: "short",
+          q: "스니핑 공격의 원리는 OSI 2, 3계층의 필터링을 해제하는 이더넷 어댑터의 모드로 인한 것이다. 이 모드의 이름을 영어로 적으시오. (2점)",
+          answer: ["promiscuous mode", "promiscuous"], show: "Promiscuous mode",
+          exp: `랜 카드는 원래 자기 MAC·IP가 아닌 패킷은 버리지만, <b>프러미스큐어스(Promiscuous) 모드</b>로 바꾸면
+2·3계층 필터링이 해제되어 남의 패킷도 모두 받음 → 스니핑 가능.`
+        },
+        {
+          no: "2", ref: "3장 · p.62", type: "short",
+          q: "윈도우즈와 유닉스는 URL에 대한 IP를 확인할 때 처음부터 DNS Query를 보내는 것이 아니며, 처음 시스템 메모리의 정보를 확인하고 그 다음은 ( ① )파일에 등록된 정보를 확인한다. ①에 해당하는 단어를 적으시오. (2점)",
+          answer: ["hosts", "hosts파일", "hosts 파일"], show: "hosts",
+          exp: `IP 확인 순서: <b>시스템 메모리(DNS 캐시)</b> → <b>hosts 파일</b> → DNS 서버에 Query.
+그래서 hosts 파일을 조작하면 DNS 스푸핑과 비슷한 효과를 낼 수 있음.`
+        },
+        {
+          no: "3", ref: "3장 · p.51", type: "essay",
+          q: "길동의 컴퓨터의 IP주소는 '203.128.24.40'이며 MAC주소가 'AA-BB-CC-A1-B1-C1'이다. 이때, ARP 스푸핑에 대한 대응책으로 ARP 테이블이 변경되지 않도록 하려고 한다. 이 방법을 적으시오. (2점)",
+          exp: `<b>정답: <code>arp -s 203.128.24.40 AA-BB-CC-A1-B1-C1</code></b> (MAC 주소 정적 고정)<br>
+<code>arp -s [IP] [MAC]</code>으로 ARP 테이블에 정적(static) 항목을 등록하면 ARP 스푸핑 패킷이 와도 바뀌지 않음.`
+        },
+        {
+          no: "4", ref: "PPT 밖", type: "blanks",
+          q: "다음은 802.X 워킹그룹에 대한 내용 중 일부이다. ①, ② 워킹그룹의 주제를 영어로 적으시오. (2점)",
+          extra: `<table class="xt"><tr><th>워킹그룹</th><th>주제</th></tr>
+<tr><td>802.1</td><td>High Level Layer Interface</td></tr><tr><td>802.2</td><td>①</td></tr>
+<tr><td>802.3</td><td>②</td></tr><tr><td>802.4</td><td>Token Bus</td></tr><tr><td>802.5</td><td>Token Ring</td></tr></table>`,
+          blanks: [
+            { label: "①", answer: ["logical link control", "llc", "logical link control (llc)", "logical link control(llc)"] },
+            { label: "②", answer: ["csma/cd", "ethernet", "csma/cd (ethernet)", "csma/cd(ethernet)", "이더넷"] },
+          ],
+          show: "① Logical Link Control (LLC)   ② CSMA/CD (Ethernet)",
+          exp: `802.2 = <b>LLC(Logical Link Control)</b>, 802.3 = <b>CSMA/CD(이더넷)</b>.
+<small class="note">※ 같이 외우기: 802.11 = 무선 LAN, 802.15 = WPAN(블루투스)</small>`
+        },
+        {
+          no: "5", ref: "PPT 밖 (3장 p.63에 이름만)", type: "short",
+          q: "1987년 SCO(Santa Cruz Operations) System을 해킹한 인물을 적으시오. (2점)",
+          answer: ["케빈 미트닉", "케빈미트닉", "미트닉", "kevin mitnick", "mitnick", "kevin david mitnick"], show: "케빈 미트닉 (Kevin Mitnick)",
+          exp: `<b>케빈 미트닉</b>: 1987년 SCO 시스템 해킹. 1995년 시모무라 쓰토무의 컴퓨터를 <b>TCP 세션 하이재킹</b>으로 공격한 인물로도 유명 (3장 p.63).`
+        },
+        {
+          no: "6", ref: "4장 · p.8", type: "blanks",
+          q: "다음은 http response의 주요 실행 결과 코드이다. ① ~ ④에 해당하는 것을 적으시오. (단, ①과 ③은 영어로 적으시오) (4점)",
+          extra: `<table class="xt"><tr><th>실행결과코드</th><th>내용</th></tr>
+<tr><td>200</td><td>①</td></tr><tr><td>②</td><td>Forbidden</td></tr>
+<tr><td>404</td><td>③</td></tr><tr><td>④</td><td>Gateway Timeout</td></tr></table>`,
+          blanks: [
+            { label: "①", answer: ["ok"] },
+            { label: "②", answer: ["403"] },
+            { label: "③", answer: ["not found"] },
+            { label: "④", answer: ["504"] },
+          ],
+          show: "① OK   ② 403   ③ Not Found   ④ 504",
+          exp: `<table class="xt"><tr><th>번대</th><th>뜻</th><th>주요 코드</th></tr>
+<tr><td>200번대</td><td>성공</td><td>200 OK</td></tr>
+<tr><td>400번대</td><td>클라이언트 측 에러</td><td>403 Forbidden, 404 Not Found</td></tr>
+<tr><td>500번대</td><td>서버 측 에러</td><td>500 Internal Server Error, 503 Service Unavailable, 504 Gateway Timeout</td></tr></table>`
+        },
+        {
+          no: "7", ref: "4장 · p.40 (XSS)", type: "blanks",
+          q: "다음 로그에 대해 각 항목을 매핑하시오. (4점)",
+          extra: `<div class="scroll"><pre class="log">2023-10-15 10:00:00 100.100.100.100
+GET /XSS/GetCookie.asp?cookie=ASPSESSIONIDQQCAQDDA 443 - 200.200.200.200
+Mozilla/5.0+(compatible;+MSIE+10.0;+Windows+NT+6.1;) 200 0 0 225</pre></div>`,
+          blanks: [
+            { label: "① 서버 포트", answer: ["443"] },
+            { label: "② 서버 IP", answer: ["100.100.100.100"] },
+            { label: "③ 클라이언트 IP", answer: ["200.200.200.200"] },
+            { label: "④ 결과 코드 의미", answer: ["200", "ok", "200 ok", "200ok", "성공", "요청 성공", "요청성공", "200 성공", "200 요청 성공", "200=요청성공", "200 = 요청 성공(ok)", "요청 성공(ok)", "요청성공(ok)"] },
+          ],
+          show: "① 443   ② 100.100.100.100   ③ 200.200.200.200   ④ 200 = 요청 성공(OK)",
+          exp: `로그 순서: 날짜·시간 → <b>서버 IP</b>(100.100.100.100) → 메서드·URL → <b>서버 포트</b>(443) → <b>클라이언트 IP</b>(200.200.200.200) → 브라우저 정보 → <b>실행 결과 코드</b>(200 = 성공).<br>
+XSS로 탈취한 쿠키(ASPSESSIONID…)가 공격자 서버의 GetCookie.asp로 전달된 기록.`
+        },
+        {
+          no: "8", ref: "3장 · p.45", type: "essay",
+          q: "MACOF 공격에 대하여 설명하시오. (2점)",
+          exp: `<b>답안 예시</b><br><b>스위치 재밍</b> 공격이다. 랜덤 MAC 주소를 가진 패킷을 스위치에 무한히 보내 <b>MAC 테이블 용량을 초과</b>시킨다.
+스위칭 기능이 마비되어 패킷이 <b>모든 포트로 뿌려지고</b>(더미 허브처럼 동작), 공격자가 스니핑할 수 있다.`
+        },
+        {
+          no: "9", ref: "3장 · p.71~72", type: "essay",
+          q: "WPA는 WEP의 어떠한 단점을 보완한 것인지 설명하시오. (2점)",
+          exp: `<b>답안 예시</b><br>WEP는 RC4에 <b>24비트 IV</b>를 쓰는데, 짧아서 <b>반복 사용</b>되므로 IV를 모으면 키를 쉽게 크래킹할 수 있다.
+WPA는 <b>802.11i</b> 표준으로 이를 보완했고, WPA-1은 <b>TKIP</b>, WPA-2는 AES 기반 <b>CCMP</b>를 쓴다.`
+        },
+        {
+          no: "10", ref: "3장 · p.73", type: "essay",
+          q: "WPA-EAP/RADIUS는 WPA-PSK의 인증방식 대비하여 추가된 기능 4가지를 제공하고 있다. 이 4가지를 적으시오. (4점)",
+          exp: `<b>정답</b><ol style="padding-left:20px"><li>사용자 인증을 수행한다.</li><li>사용 권한을 중앙에서 관리한다.</li>
+<li>인증서, 스마트카드 등 다양한 인증을 제공한다.</li><li>세션별 암호화 키를 제공한다.</li></ol>`
+        },
+        {
+          no: "11", ref: "3장 · p.63~64", type: "essay",
+          q: "TCP 세션하이재킹을 그림을 그려서 설명하시오. (4점)",
+          exp: `<b>그림 예시</b> (클라이언트·공격자·서버 세로선 3개 + 화살표)
+<div class="scroll"><table class="xt seq"><tr><th>클라이언트</th><th>공격자</th><th>서버</th></tr>
+<tr><td colspan="3">① 클라이언트 ◀━━━ 정상 TCP 세션 ━━━▶ 서버</td></tr>
+<tr><td colspan="3">② 공격자: ARP 스푸핑 → 둘 사이 패킷이 공격자를 거침</td></tr>
+<tr><td></td><td colspan="2">③ 공격자 ━━ RST (클라이언트 주소로) ━━▶ 서버</td></tr>
+<tr><td></td><td colspan="2">④ 공격자 ◀━ SYN / SYN·ACK / ACK ━▶ 서버<br>(3-way handshake 다시)</td></tr>
+<tr><td>✕ 연결 끊김</td><td colspan="2">⑤ 공격자 ◀━━ 세션 물려받음 ━━▶ 서버</td></tr></table></div>
+<b>설명</b><ol style="padding-left:20px"><li>클라이언트와 서버가 정상 TCP 세션을 맺고 있다.</li>
+<li>공격자가 ARP 스푸핑으로 둘 사이 패킷이 자신을 거치게 한다.</li>
+<li>공격자가 클라이언트 주소로 서버에 <b>RST 패킷</b>을 보낸다.</li>
+<li>서버는 시퀀스 넘버가 재설정됐다고 보고 3-way handshake(SYN → SYN/ACK → ACK)를 다시 한다.</li>
+<li>공격자가 클라이언트 대신 TCP 연결을 물려받는다. 클라이언트는 연결이 끊긴다.</li></ol>`
+        },
+      ],
+    },
+    {
       name: "2023년 기말",
       note: "범위: 3장 42p(스니핑)~끝, 4·5·6·7장",
       qs: [
