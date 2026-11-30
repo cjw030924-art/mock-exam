@@ -186,15 +186,15 @@ TCP/135 포트의 RPC DCOM의 수정될 수 없는 취약점을 이용하여 공
           no: "문7", ref: "3장 네트워크 보안 · p.69, 72", type: "blanks",
           q: "WPA-1(TKIP)는 (①)를 기반으로 하는 (②) 암호화 방식을 사용하며 WPA-2(CCMP)는 128비트 키를 사용하는 CCM 모드의 (③) 블록 암호화 방식을 사용한다. (6점)",
           blanks: [
-            { label: "①", answer: ["rc4"] },
-            { label: "②", answer: ["스트림", "stream", "스트림암호", "stream cipher"] },
+            { label: "①", answer: ["wep"] },
+            { label: "②", answer: ["rc4"] },
             { label: "③", answer: ["aes"] },
           ],
-          show: "① RC4   ② 스트림   ③ AES",
-          exp: `슬라이드: "TKIP가 <b>RC4</b>를 암호에 사용하는 반면 CCMP는 <b>AES</b>를 기반으로 함",
-"CCMP(WPA-2)는 128비트 블록 키를 사용하는 CCM 모드의 AES 블록 암호 방식" (p.72)<br>
-②는 RC4의 종류를 묻는 것. RC4는 <b>스트림 암호</b>이고, ③ AES의 '블록 암호'와 짝을 이룸.
-<small class="note">※ ②의 '스트림'은 슬라이드에 직접 쓰여 있지 않고 RC4의 일반 지식으로 채움.</small>`
+          show: "① WEP   ② RC4   ③ AES",
+          exp: `<ul><li>① TKIP(WPA-1)는 <b>WEP의 취약점을 해결하려고 만든 표준</b>이라 WEP 구조를 그대로 기반으로 씀
+(기존 WEP 장비에서 펌웨어 업데이트만으로 쓸 수 있게 설계됨) (p.72)</li>
+<li>② 슬라이드: "TKIP가 <b>RC4</b>를 암호에 사용하는 반면 CCMP는 AES를 기반으로 함" (p.72). WEP도 RC4가 기본 (p.69)</li>
+<li>③ 슬라이드: "CCMP(WPA-2)는 128비트 블록 키를 사용하는 CCM모드의 <b>AES</b> 블록 암호 방식" (p.72)</li></ul>`
         },
         {
           no: "문8", ref: "4장 웹 보안 · p.8", type: "short",
