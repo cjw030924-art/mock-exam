@@ -30,8 +30,8 @@
   .opt.sel { border-color:var(--accent); background:#eef2ff; }
   .opt.correct { border-color:var(--ok); background:#dcfce7; }
   .opt.wrong { border-color:var(--bad); background:#fee2e2; }
-  input.ans { width:100%; padding:14px; font-size:1rem; border:2px solid #e5e7eb; border-radius:10px; }
-  input.ans:focus { outline:none; border-color:var(--accent); }
+  .ans { width:100%; padding:14px; font-size:1rem; border:2px solid #e5e7eb; border-radius:10px; }
+  .ans:focus { outline:none; border-color:var(--accent); }
   .fb { margin-top:16px; padding:14px; border-radius:10px; font-weight:600; display:none; line-height:1.5; }
   .fb.ok { display:block; background:#dcfce7; color:var(--ok); }
   .fb.no { display:block; background:#fee2e2; color:var(--bad); }
@@ -79,8 +79,49 @@
   .witem .d { color:var(--text); }
   .witem.hide .d { filter:blur(6px); cursor:pointer; }
   .sechead { color:var(--accent); font-weight:700; margin:12px 0 2px; }
+  /* 시험 선택 / 확장 문제 유형 */
+  .exgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; }
+  .exgrid .chbtn b { font-size:1.2rem; }
+  .exgrid .chbtn small { color:var(--sub); font-size:.8rem; line-height:1.4; word-break:keep-all; }
+  .ref { display:inline-block; font-size:.8rem; color:#1e40af; background:#eef2ff; padding:3px 8px; border-radius:6px; margin-bottom:10px; }
+  .extra { margin:-6px 0 18px; }
+  .xt { border-collapse:collapse; margin:8px 0; font-size:.9rem; }
+  .xt th, .xt td { border:1px solid #d1d5db; padding:6px 9px; text-align:center; }
+  .xt th { background:#f3f4f6; }
+  .scroll { overflow-x:auto; }
+  .exp .xt { display:block; max-width:100%; overflow-x:auto; }
+  .exp .xt code { white-space:nowrap; }
+  .sbox { font-size:.8rem; } .sbox th, .sbox td { padding:4px 5px; }
+  .cap { color:var(--sub); font-size:.85rem; }
+  .extra .cap { display:block; text-align:center; }
+  .qbox { border:1px solid #d1d5db; border-radius:8px; padding:12px 14px; line-height:1.7; font-size:.95rem; background:#fafafa; word-break:keep-all; }
+  .stackwrap { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .stack { display:flex; flex-direction:column; width:260px; max-width:100%; border:1.5px solid #6b7280; margin:8px 0; }
+  .stack div { border-bottom:1px solid #9ca3af; padding:7px; text-align:center; font-size:.88rem; }
+  .stack div:last-child { border-bottom:none; }
+  .stack .tall { padding:18px 7px; }
+  .stack .jmp { background:#d9ece9; } .stack .cih { background:#0f7b80; color:#fff; font-weight:700; } .stack .bg { background:#f7e1c6; }
+  .blanks { display:flex; flex-direction:column; gap:10px; }
+  .blanks label { display:flex; align-items:center; gap:10px; font-weight:700; }
+  .blanks input.right { border-color:var(--ok); background:#dcfce7; }
+  .blanks input.bad { border-color:var(--bad); background:#fee2e2; }
+  textarea.ans { resize:vertical; font-family:inherit; line-height:1.5; }
+  code { font-family:Consolas,monospace; background:#f3f4f6; padding:1px 4px; border-radius:4px; }
+  .exp { margin-top:12px; padding-top:12px; border-top:1px dashed currentColor; color:var(--text); font-weight:400; line-height:1.7; font-size:.95rem; }
+  .exp .exptitle { font-weight:700; margin-bottom:4px; }
+  .exp ul { padding-left:18px; }
+  .exp .note { display:block; color:var(--sub); margin-top:6px; }
+  .fb.essay { display:block; background:#f8fafc; border:1px solid #e5e7eb; }
+  .fb.essay .exp { margin-top:0; padding-top:0; border-top:none; }
+  .selfgrade { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .selfgrade p { width:100%; color:var(--text); }
+  .sg { flex:1; padding:12px; border-radius:10px; border:2px solid; font-size:1rem; font-weight:700; cursor:pointer; background:#fff; }
+  .sg.ok { color:var(--ok); border-color:var(--ok); } .sg.no { color:var(--bad); border-color:var(--bad); }
   /* 폰 화면 */
   @media (max-width:600px) {
+    .exgrid { grid-template-columns:1fr; }
+    .xt { font-size:.82rem; } .xt th, .xt td { padding:5px 6px; }
+    .xt.sbox { font-size:.68rem; width:100%; table-layout:fixed; } .xt.sbox th, .xt.sbox td { padding:4px 0; }
     body { padding:24px 14px; }
     h1 { font-size:1.6rem; }
     p.desc { margin-bottom:20px; }
@@ -110,6 +151,7 @@
   </section>
 
 <script src="graphics-words.js"></script>
+<script src="security-exams.js"></script>
 <script>
   // type 'mc' = 객관식(answer = 정답 index), 'short' = 주관식(answer = 허용 답 목록)
   const QUESTIONS = {
@@ -193,29 +235,56 @@
     $("examTitle").textContent = `${s.icon} ${s.name}`;
     vocab = null;
     if (s.id === "graphics") return showChapters();
+    if (typeof EXAMS !== "undefined" && EXAMS[s.id]) return showExamList(s);
     const qs = QUESTIONS[s.id];
     if (!qs) { $("examBody").innerHTML = `<p class="desc">문제 준비 중입니다.</p>`; return; }
     state = { qs, i: 0, answers: [] };
     render();
   }
 
+  // 시험이 여러 개인 과목: 시험 선택 화면
+  function showExamList(s) {
+    state = null;
+    $("examBody").innerHTML = `
+      <p class="desc" style="margin-bottom:16px">응시할 시험을 선택하세요</p>
+      <div class="exgrid">${EXAMS[s.id].map((e, k) => `
+        <button class="chbtn" onclick="startExam('${s.id}', ${k})">
+          <b>${esc(e.name)}</b><span>${e.qs.length}문제</span>${e.note ? `<small>${esc(e.note)}</small>` : ""}
+        </button>`).join("")}</div>`;
+  }
+  function startExam(sid, k) {
+    const e = EXAMS[sid][k];
+    state = { qs: e.qs, i: 0, answers: [], exam: { sid, name: e.name } };
+    render();
+  }
+  const examHead = () => state.exam ? `<div class="vtop" style="margin-bottom:14px">
+      <button class="back" onclick="showExamList(SUBJECTS.find(x => x.id === '${state.exam.sid}'))">← 시험 선택으로</button>
+      <h2>${esc(state.exam.name)}</h2></div>` : "";
+
   const score = () => state.answers.filter(a => a && a.ok).length;
+  const norm = s => String(s).toLowerCase().replace(/\s+/g, "");
+  const match = (list, v) => list.some(a => norm(a) === norm(v));
   function go(d) { state.i = Math.max(0, Math.min(state.qs.length - 1, state.i + d)); render(); }
 
   function render() {
-    const { qs, i } = state, q = qs[i];
+    const { qs, i } = state, q = qs[i], t = q.type || "mc";
     state.sel = null; state.checked = false;
-    let body = q.type === "short"
-      ? `<input class="ans" id="ans" placeholder="답을 입력하세요" autocomplete="off">`
-      : q.opts.map((o, k) => `<button class="opt" data-k="${k}">${String.fromCharCode(9312 + k)} ${esc(o)}</button>`).join("");
-    $("examBody").innerHTML = `
+    let body;
+    if (t === "short") body = `<input class="ans" id="ans" placeholder="답을 입력하세요" autocomplete="off">`;
+    else if (t === "blanks") body = `<div class="blanks">${q.blanks.map((b, k) =>
+      `<label><span>${esc(b.label)}</span><input class="ans blank" data-k="${k}" placeholder="답 입력" autocomplete="off"></label>`).join("")}</div>`;
+    else if (t === "essay") body = `<textarea class="ans" id="ans" rows="4" placeholder="답안을 적어 보세요 (안 적어도 정답 볼 수 있음)"></textarea>`;
+    else body = q.opts.map((o, k) => `<button class="opt" data-k="${k}">${String.fromCharCode(9312 + k)} ${esc(o)}</button>`).join("");
+    $("examBody").innerHTML = examHead() + `
       <div class="meta"><span>문제 ${i + 1} / ${qs.length}</span><span>정답 ${score()}개</span></div>
       <div class="bar"><div style="width:${i / qs.length * 100}%"></div></div>
       <div class="card">
-        <div class="q"><b>${i + 1}.</b> ${esc(q.q)}</div>
+        ${q.ref ? `<div class="ref">${esc(q.ref)}</div>` : ""}
+        <div class="q"><b>${q.no ? esc(q.no) + "." : i + 1 + "."}</b> ${esc(q.q)}</div>
+        ${q.extra ? `<div class="extra">${q.extra}</div>` : ""}
         ${body}
         <div class="fb" id="fb"></div>
-        <button class="main" id="mainBtn" disabled>확인</button>
+        <button class="main" id="mainBtn" ${t === "essay" ? "" : "disabled"}>${t === "essay" ? "정답·해설 보기" : "확인"}</button>
         <div class="nav">
           <button onclick="go(-1)" ${i === 0 ? "disabled" : ""}>← 이전 문제</button>
           <button onclick="go(1)" ${i === qs.length - 1 ? "disabled" : ""}>다음 문제 →</button>
@@ -226,29 +295,43 @@
       document.querySelectorAll(".opt").forEach(x => x.classList.remove("sel"));
       b.classList.add("sel"); state.sel = +b.dataset.k; $("mainBtn").disabled = false;
     });
-    if ($("ans")) {
+    const blanks = [...document.querySelectorAll(".blank")];
+    if (t === "short") {
       $("ans").focus();
       $("ans").oninput = e => $("mainBtn").disabled = !e.target.value.trim();
+    } else if (t === "blanks") {
+      blanks[0].focus();
+      blanks.forEach(b => b.oninput = () => $("mainBtn").disabled = !blanks.every(x => x.value.trim()));
     }
     $("mainBtn").onclick = () => state.checked ? next() : check();
     const saved = state.answers[i];
     if (saved) {
-      if (q.type === "short") $("ans").value = saved.v;
+      if (t === "short" || t === "essay") $("ans").value = saved.v;
+      else if (t === "blanks") blanks.forEach((b, k) => b.value = saved.v[k]);
       else { state.sel = saved.v; document.querySelectorAll(".opt")[saved.v].classList.add("sel"); }
       check(true);
     }
   }
 
+  // 정답 확인 + 해설 바로 표시
   function check(restoring) {
-    const q = state.qs[state.i];
-    let ok, answerText;
-    if (q.type === "short") {
-      const raw = $("ans").value;
-      const v = raw.trim().toLowerCase().replace(/\s+/g, " ");
-      ok = q.answer.includes(v);
+    const q = state.qs[state.i], t = q.type || "mc";
+    if (t === "essay") return revealEssay(restoring);
+    let ok, answerText, v;
+    if (t === "short") {
+      v = $("ans").value;
+      ok = match(q.answer, v);
       answerText = q.show;
       $("ans").disabled = true;
+    } else if (t === "blanks") {
+      const inputs = [...document.querySelectorAll(".blank")];
+      v = inputs.map(x => x.value);
+      const res = q.blanks.map((b, k) => match(b.answer, v[k]));
+      inputs.forEach((x, k) => { x.disabled = true; x.classList.add(res[k] ? "right" : "bad"); });
+      ok = res.every(Boolean);
+      answerText = q.show;
     } else {
+      v = state.sel;
       ok = state.sel === q.answer;
       answerText = `${String.fromCharCode(9312 + q.answer)} ${q.opts[q.answer]}`;
       const btns = document.querySelectorAll(".opt");
@@ -256,10 +339,40 @@
       btns[q.answer].classList.add("correct");
       if (!ok) btns[state.sel].classList.add("wrong");
     }
-    if (!restoring) state.answers[state.i] = { v: q.type === "short" ? $("ans").value : state.sel, ok };
+    if (!restoring) state.answers[state.i] = { v, ok };
     const fb = $("fb");
     fb.className = "fb " + (ok ? "ok" : "no");
-    fb.innerHTML = (ok ? "⭕ 정답!" : "❌ 오답") + `<small>정답: ${esc(answerText)}</small>`;
+    fb.innerHTML = (ok ? "⭕ 정답!" : "❌ 오답") + `<small>정답: ${esc(answerText)}</small>` + expHtml(q);
+    finishCheck(restoring);
+  }
+
+  const expHtml = q => q.exp ? `<div class="exp"><div class="exptitle">📖 해설</div>${q.exp}</div>` : "";
+
+  // 서술·도식 문제: 정답 보기 → 스스로 채점
+  function revealEssay(restoring) {
+    const q = state.qs[state.i], saved = state.answers[state.i];
+    $("ans").disabled = true;
+    const fb = $("fb");
+    if (restoring && saved) {
+      fb.className = "fb " + (saved.ok ? "ok" : "no");
+      fb.innerHTML = (saved.ok ? "⭕ 맞음으로 채점" : "❌ 틀림으로 채점") + expHtml(q);
+      return finishCheck(true);
+    }
+    fb.className = "fb essay";
+    fb.innerHTML = expHtml(q) + `
+      <div class="selfgrade"><p>내 답안을 채점해 주세요</p>
+        <button class="sg ok" onclick="gradeEssay(true)">⭕ 맞았어요</button>
+        <button class="sg no" onclick="gradeEssay(false)">❌ 틀렸어요</button></div>`;
+    const btn = $("mainBtn");
+    btn.disabled = true; btn.textContent = "채점을 선택하세요";
+  }
+  function gradeEssay(ok) {
+    state.answers[state.i] = { v: $("ans").value, ok };
+    revealEssay(true);
+    $("mainBtn").focus();
+  }
+
+  function finishCheck(restoring) {
     state.checked = true;
     const btn = $("mainBtn");
     btn.textContent = state.i + 1 < state.qs.length ? "다음 문제 →" : "결과 보기";
@@ -270,22 +383,24 @@
   function next() {
     if (state.i + 1 < state.qs.length) { state.i++; return render(); }
     const { qs } = state, sc = score();
-    const wrong = qs.map((_, k) => k + 1).filter(n => !(state.answers[n - 1] && state.answers[n - 1].ok));
-    $("examBody").innerHTML = `
+    const wrong = qs.map((q, k) => state.answers[k] && state.answers[k].ok ? null : (q.no || `${k + 1}번`)).filter(Boolean);
+    $("examBody").innerHTML = examHead() + `
       <div class="card result">
         <h2>시험 종료 🎉</h2>
         <div class="score">${sc} / ${qs.length}</div>
         <p>${Math.round(sc / qs.length * 100)}점</p>
-        ${wrong.length ? `<div class="wronglist">틀리거나 안 푼 문제: ${wrong.join(", ")}번</div>` : "<p>만점입니다!</p>"}
+        ${wrong.length ? `<div class="wronglist">틀리거나 안 푼 문제: ${wrong.join(", ")}</div>` : "<p>만점입니다!</p>"}
         <button class="main" onclick="restart()">다시 풀기</button>
       </div>`;
+    window.scrollTo(0, 0);
   }
 
-  function restart() { state = { qs: state.qs, i: 0, answers: [] }; render(); }
+  function restart() { state = { ...state, i: 0, answers: [] }; render(); }
 
-  // Enter: 확인 → 다음 문제 / 결과 보기
+  // Enter: 확인 → 다음 문제 / 결과 보기 (서술형 입력칸에서는 줄바꿈)
   document.addEventListener("keydown", e => {
     if (e.key !== "Enter" || $("exam").style.display !== "block") return;
+    if (e.target.tagName === "TEXTAREA" && !e.ctrlKey) return;
     const btn = $("mainBtn");
     if (!btn) return;
     e.preventDefault();
