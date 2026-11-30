@@ -15,8 +15,6 @@ const EXAMS = {
     {
       name: "2023년 중간",
       note: "수시고사 기출 · 범위: 3장 42쪽~6장 (기말에도 나올 수 있음)",
-      sheet: [1, 4, 5, 2, 3, 6].map(n => `sheets/sec-2023-mid-${n}.jpg`),
-      sheetNote: "2023 2학기 수시고사(월·화) 원본 사진 · 사진을 누르면 크게 보기",
       qs: [
         {
           no: "1", ref: "3장 · p.44", type: "short",
@@ -131,7 +129,6 @@ WPA는 <b>802.11i</b> 표준으로 이를 보완했고, WPA-1은 <b>TKIP</b>, WP
     {
       name: "2023년 기말",
       note: "범위: 3장 42p(스니핑)~끝, 4·5·6·7장",
-      sheet: ["sheets/sec-2023-final-1.jpg", "sheets/sec-2023-final-2.jpg"],
       qs: [
         {
           no: "문2", ref: "4장 웹 보안 · p.33~34",
@@ -238,8 +235,6 @@ TCP/135 포트의 RPC DCOM의 수정될 수 없는 취약점을 이용하여 공
     {
       name: "2024년 기말",
       note: "범위: 3장 42p(스니핑)~끝, 4·5·6·7장 (문12 과제 제외)",
-      sheet: ["sheets/sec-2024-final-1.jpg"],
-      sheetNote: "⚠️ 원본에 답이 필기되어 있음",
       qs: [
         {
           no: "문1", ref: "3장 네트워크 보안 · p.63~64",

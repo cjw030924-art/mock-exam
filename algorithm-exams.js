@@ -4,6 +4,7 @@
 EXAMS.algorithm = [
   {
     name: "9주차",
+    sheet: ["sheets/alg-9-1.png", "sheets/alg-9-2.png"],
     note: "탐욕 알고리즘 · 동전 거스름돈 · 활동 선택 · 배낭 문제",
     qs: [
       {
