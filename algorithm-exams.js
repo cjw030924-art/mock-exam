@@ -214,6 +214,7 @@ EXAMS.algorithm = [
   },
   {
     name: "12주차",
+    sheet: ["sheets/alg-12-1.png", "sheets/alg-12-2.png"],
     note: "최단 경로 문제의 개념 · 다익스트라 알고리즘 · 플로이드-워셜 알고리즘",
     qs: [
       {
@@ -281,7 +282,7 @@ EXAMS.algorithm = [
   },
   {
     name: "13주차",
-    sheet: ["sheets/alg-13.png"],
+    sheet: ["sheets/alg-13.png", "sheets/alg-13-2.png"],
     note: "최소 신장 트리 · 크루스칼 알고리즘 · 프림 알고리즘과 비교",
     qs: [
       {
