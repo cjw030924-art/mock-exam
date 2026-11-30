@@ -121,8 +121,28 @@
   .selfgrade p { width:100%; color:var(--text); }
   .sg { flex:1; padding:12px; border-radius:10px; border:2px solid; font-size:1rem; font-weight:700; cursor:pointer; background:#fff; }
   .sg.ok { color:var(--ok); border-color:var(--ok); } .sg.no { color:var(--bad); border-color:var(--bad); }
+  /* 원본 시험지 보기 */
+  .cardtop { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .cardtop .ref { margin-bottom:10px; }
+  .sheetbtn { margin-left:auto; margin-bottom:10px; flex-shrink:0; padding:5px 10px; font-size:.8rem; font-weight:600; border:1.5px solid var(--accent);
+              color:var(--accent); background:#fff; border-radius:999px; cursor:pointer; white-space:nowrap; }
+  .sheetbtn:hover { background:#eef2ff; }
+  .modal { display:none; position:fixed; inset:0; z-index:100; background:rgba(15,23,42,.6); padding:16px; }
+  .modal.open { display:flex; justify-content:center; align-items:stretch; }
+  .mbox { background:var(--card); border-radius:14px; width:100%; max-width:860px; display:flex; flex-direction:column; overflow:hidden; }
+  .mhead { display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid #e5e7eb; }
+  .mhead b { flex:1; }
+  .mhead small { display:block; font-weight:400; color:var(--sub); font-size:.8rem; }
+  .mhead button { border:none; background:#f3f4f6; width:34px; height:34px; border-radius:50%; font-size:1rem; cursor:pointer; }
+  .mbody { flex:1; overflow:auto; padding:12px; background:#f3f4f6; display:flex; flex-direction:column; gap:12px; -webkit-overflow-scrolling:touch; }
+  .mbody img, .mbody canvas { width:100%; height:auto; display:block; background:#fff; border-radius:6px; box-shadow:0 1px 4px rgba(0,0,0,.12); }
+  .mbody a { display:block; }
+  .mbody .loading { text-align:center; color:var(--sub); padding:30px 0; }
   /* 폰 화면 */
   @media (max-width:600px) {
+    .modal { padding:0; }
+    .mbox { border-radius:0; }
+    .mbody { padding:8px; }
     .exgrid { grid-template-columns:1fr; }
     .xt { font-size:.82rem; } .xt th, .xt td { padding:5px 6px; }
     .xt.sbox { font-size:.68rem; width:100%; table-layout:fixed; } .xt.sbox th, .xt.sbox td { padding:4px 0; }
@@ -153,6 +173,13 @@
     <h1 id="examTitle"></h1>
     <div id="examBody"></div>
   </section>
+
+  <div id="sheetModal" class="modal" onclick="if (event.target === this) closeSheet()">
+    <div class="mbox">
+      <div class="mhead"><b id="sheetTitle">📄 원본 시험지</b><button onclick="closeSheet()" aria-label="닫기">✕</button></div>
+      <div class="mbody" id="sheetBody"></div>
+    </div>
+  </div>
 
 <script src="graphics-words.js"></script>
 <script src="security-exams.js"></script>
@@ -259,9 +286,26 @@
   }
   function startExam(sid, k) {
     const e = EXAMS[sid][k];
-    state = { qs: e.qs, i: 0, answers: [], exam: { sid, name: e.name } };
+    state = { qs: e.qs, i: 0, answers: [], exam: { sid, name: e.name, sheet: e.sheet, sheetNote: e.sheetNote } };
     render();
   }
+
+  // ===== 원본 시험지 보기 (이미지) =====
+  function openSheet() {
+    const ex = state && state.exam;
+    if (!ex || !ex.sheet) return;
+    $("sheetTitle").innerHTML = `📄 ${esc(ex.name)} 원본${ex.sheetNote ? `<small>${esc(ex.sheetNote)}</small>` : ""}`;
+    $("sheetBody").innerHTML = ex.sheet.map(src =>
+      `<a href="${src}" target="_blank" title="크게 보기"><img src="${src}" alt="원본 시험지"></a>`).join("");
+    $("sheetModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeSheet() {
+    $("sheetModal").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  const sheetOpen = () => $("sheetModal").classList.contains("open");
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetOpen()) closeSheet(); }, true);
   const examHead = () => state.exam ? `<div class="vtop" style="margin-bottom:14px">
       <button class="back" onclick="showExamList(SUBJECTS.find(x => x.id === '${state.exam.sid}'))">← 시험 선택으로</button>
       <h2>${esc(state.exam.name)}</h2></div>` : "";
@@ -284,7 +328,7 @@
       <div class="meta"><span>문제 ${i + 1} / ${qs.length}</span><span>정답 ${score()}개</span></div>
       <div class="bar"><div style="width:${i / qs.length * 100}%"></div></div>
       <div class="card">
-        ${q.ref ? `<div class="ref">${esc(q.ref)}</div>` : ""}
+        ${q.ref || (state.exam && state.exam.sheet) ? `<div class="cardtop">${q.ref ? `<div class="ref">${esc(q.ref)}</div>` : ""}${state.exam && state.exam.sheet ? `<button class="sheetbtn" onclick="openSheet()">📄 시험지 보기</button>` : ""}</div>` : ""}
         <div class="q"><b>${q.no ? esc(q.no) + "." : i + 1 + "."}</b> ${esc(q.q)}</div>
         ${q.extra ? `<div class="extra">${q.extra}</div>` : ""}
         ${body}
@@ -406,6 +450,7 @@
   document.addEventListener("keydown", e => {
     if (e.key !== "Enter" || $("exam").style.display !== "block") return;
     if (e.target.tagName === "TEXTAREA" && !e.ctrlKey) return;
+    if (sheetOpen()) return;
     const btn = $("mainBtn");
     if (!btn) return;
     e.preventDefault();
