@@ -145,6 +145,7 @@ EXAMS.algorithm = [
   },
   {
     name: "11주차",
+    sheet: ["sheets/alg-11-1.png", "sheets/alg-11-2.png"],
     note: "그래프와 인접 행렬·리스트 · 깊이 우선 탐색 DFS · 너비 우선 탐색 BFS",
     qs: [
       {
